@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dividend cash flow example</title>
-<style>body{font:1.1rem/1.6 system-ui;color:#193451;max-width:40rem;margin:3rem auto;padding:1rem}input{font:inherit;width:5em}td,th{padding:.4em;text-align:right;border-bottom:1px solid #adbccc}table{width:100%}</style>
+<style>body{font:1.1rem/1.6 system-ui;color:#193451;max-width:40rem;margin:3rem auto;padding:1rem}input{font:inherit;width:5em}td,th{padding:.4em;text-align:right;border-bottom:1px solid #adbccc}table{width:100%}.schedule{overflow-x:auto}.schedule:focus-visible{outline:3px solid #1252a0}@media(max-width:380px){table{font-size:.875rem}td,th{padding:.25em}}</style>
 <main><h1>One year of quarterly dividends</h1>
 <p>100 shares at $50. The dividend is $2 per share each year. No fees, withholding or change in price.</p>
 <label>Reinvest (%) <input required type="number" min="0" max="100" value="100"></label>
 <p role="status"></p>
-<table><caption>Quarter-end balances in USD</caption><thead><tr><th>Month</th><th>Dividend</th><th>Shares</th><th>Cash</th></tr></thead><tbody></tbody></table>
+<div class="schedule" role="region" aria-label="Quarter-end balances" tabindex="0"><table><caption>Quarter-end balances in USD</caption><thead><tr><th>Month</th><th>Dividend</th><th>Shares</th><th>Cash</th></tr></thead><tbody></tbody></table></div>
 <noscript>At 100% reinvestment you finish with 104.060401 shares. Enable JavaScript to change the example.</noscript></main>
 <script type="module">
 import { projectDividends } from './index.js';
