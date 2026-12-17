@@ -4,7 +4,7 @@ Compare taking dividends in cash with buying fractional shares at each payment.
 This dependency-free ES module runs in a browser or Node. It needs no account,
 quotes, network access or portfolio data. An educational illustration only.
 
-Download the [v1.0.0 source](https://github.com/TheFutureEdge/dividend-cashflow/releases/tag/v1.0.0)
+Download the [v1.0.1 source](https://github.com/TheFutureEdge/dividend-cashflow/releases/tag/v1.0.1)
 or install from a checkout with `npm install ./dividend-cashflow`. From the source directory,
 run `npm test` or `python3 -m http.server 8000 --bind 127.0.0.1` and open
 [the local demo](http://127.0.0.1:8000/demo.html). The
