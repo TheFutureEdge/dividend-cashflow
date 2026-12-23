@@ -5,19 +5,25 @@
 <main><h1>One year of quarterly dividends</h1>
 <p>100 shares at $50. The dividend is $2 per share each year. No fees, withholding or change in price.</p>
 <label>Reinvest (%) <input required type="number" min="0" max="100" value="100"></label>
+<label>Monthly cash goal ($) <input id="goal" type="number" min="0" max="1000000000" value="100" step="any" required></label><p id="answer"></p>
 <p role="status"></p>
 <div class="schedule" role="region" aria-label="Quarter-end balances" tabindex="0"><table><caption>Quarter-end balances in USD</caption><thead><tr><th>Month</th><th>Dividend</th><th>Shares</th><th>Cash</th></tr></thead><tbody></tbody></table></div>
 <noscript>At 100% reinvestment you finish with 104.060401 shares. Enable JavaScript to change the example.</noscript></main>
 <script type="module">
-import { projectDividends } from './index.js';
+import { projectDividends, dividendIncomeGoal } from './index.js';
 const field = document.querySelector('input');
+const goal = document.querySelector('#goal');
+goal.oninput = update;
 function update() {
   const tbody = document.querySelector('tbody');
   const status = document.querySelector('[role=status]');
-  tbody.replaceChildren();
+  tbody.replaceChildren(); document.querySelector('#answer').textContent='';
   if (!field.validity.valid) { status.textContent='Enter a whole percentage from 0 to 100.'; return; }
-  const payments = projectDividends({ shares:100, price:50, annualDividend:2, years:1, paymentsPerYear:4,
-    dividendGrowthPct:0, priceGrowthPct:0, taxPct:0, reinvestPct:field.valueAsNumber, fee:0 });
+  const scenario = { shares:100, price:50, annualDividend:2, years:1, paymentsPerYear:4,
+    dividendGrowthPct:0, priceGrowthPct:0, taxPct:0, reinvestPct:field.valueAsNumber, fee:0 };
+  const payments = projectDividends(scenario);
+  const r = goal.validity.valid ? dividendIncomeGoal(scenario,goal.valueAsNumber) : null;
+  document.querySelector('#answer').textContent = r ? 'Taking all dividends in cash would pay $'+r.available.toFixed(2)+' a year. The monthly average goal would require '+r.extra.toFixed(2)+' additional shares ($'+r.capital.toFixed(2)+').':'Enter a valid monthly amount.';
   for (const p of payments) {
     const row=tbody.insertRow();
     for (const v of [p.month,p.gross.toFixed(2),p.shares.toFixed(6),p.cash.toFixed(2)]) row.insertCell().textContent=v;

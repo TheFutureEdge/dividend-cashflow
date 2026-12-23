@@ -56,3 +56,18 @@ test('every distribution reconciles at each supported cadence', () => {
     }
   }
 });
+
+import { dividendIncomeGoal } from './index.js';
+test('income goals reflect withholding, current holdings and cash-only payments', () => {
+  const result = dividendIncomeGoal({...base,taxPct:25},100);
+  assert.equal(result.annual,1200);
+  assert.equal(result.available,150);
+  assert.equal(result.shares,800);
+  assert.equal(result.extra,700);
+  assert.equal(result.capital,35000);
+  assert.equal(result.shortfall,1050);
+  assert.equal(dividendIncomeGoal(base,1).capital,0);
+  assert.equal(dividendIncomeGoal({...base,annualDividend:0},1).shares,null);
+  assert.equal(dividendIncomeGoal({...base,taxPct:100},0).extra,0);
+  assert.throws(()=>dividendIncomeGoal(base,-1), RangeError);
+});

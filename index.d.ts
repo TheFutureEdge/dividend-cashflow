@@ -27,3 +27,8 @@ export interface Payment {
   value: number;
 }
 export function projectDividends(input: Scenario): Payment[];
+
+export function dividendIncomeGoal(scenario: Scenario, monthly: number): {
+  annual: number; available: number; monthlyAverage: number; shortfall: number;
+  shares: number | null; extra: number | null; capital: number | null;
+};
