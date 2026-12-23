@@ -47,3 +47,21 @@ export function projectDividends(s) {
   }
   return payments;
 }
+
+/** First-year cash income at today's distribution rate, with reinvestment switched off. */
+export function dividendIncomeGoal(scenario, monthly) {
+  if (!Number.isFinite(monthly) || monthly < 0 || monthly > 1e9) {
+    throw new RangeError('Enter monthly income between 0 and 1 billion.');
+  }
+  const cash = projectDividends({ ...scenario, years:1, dividendGrowthPct:0,
+    priceGrowthPct:0, reinvestPct:0 });
+  const available = cash.at(-1).cash;
+  const netPerShare = scenario.annualDividend * ((100 - scenario.taxPct) / 100);
+  const annual = monthly * 12;
+  const raw = !annual ? 0 : netPerShare ? annual / netPerShare : Infinity;
+  const shares = Number.isFinite(raw) && raw <= Number.MAX_SAFE_INTEGER ? raw : null;
+  const extra = shares === null ? null : Math.max(0,shares - scenario.shares);
+  return { annual, available, monthlyAverage:available / 12,
+    shortfall:Math.max(0,annual - available), shares, extra,
+    capital:extra === null ? null : extra * scenario.price };
+}

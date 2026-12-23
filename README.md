@@ -4,7 +4,7 @@ Compare taking dividends in cash with buying fractional shares at each payment.
 This dependency-free ES module runs in a browser or Node. It needs no account,
 quotes, network access or portfolio data. An educational illustration only.
 
-Download the [v1.0.1 source](https://github.com/TheFutureEdge/dividend-cashflow/releases/tag/v1.0.1)
+Download the [v1.1.0 source](https://github.com/TheFutureEdge/dividend-cashflow/releases/tag/v1.1.0)
 or install from a checkout with `npm install ./dividend-cashflow`. From the source directory,
 run `npm test` or `python3 -m http.server 8000 --bind 127.0.0.1` and open
 [the local demo](http://127.0.0.1:8000/demo.html). The
@@ -46,3 +46,12 @@ A real dividend can be cut or suspended. This is neither a forecast nor a tax mo
 Save the input and the software version with results. Use `projectDividends(input)`
 to reproduce the full schedule. Include a synthetic failing case and a test with
 any proposed change. See [maintenance and security](SECURITY.md). MIT licensed.
+
+## Estimate a monthly income goal
+
+Call `dividendIncomeGoal(scenario, 100)` for a monthly average of $100.
+At $2 per share annually with 25% withheld, that takes 800 shares.
+With 100 shares already held and a $50 price, the gap is 700 shares
+or $35,000 before transaction costs. This assumes fractional shares and
+a constant dividend paid entirely in cash. Actual payment dates can vary.
+A null share requirement indicates an unreachable or out-of-range goal.
